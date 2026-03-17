@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/png" sizes="100x100" href="images/favicon.png">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MirACCIS</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ccisOrange: '#f97316',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Mirror Effect -->
+<style data-purpose="mirror-ui-effects">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #000000;
+      color: #ffffff;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .glow-text {
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1rem;
+    }
+
+    .fade-in {
+      animation: fadeIn 2s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } 
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body class="h-screen flex flex-col justify-between p-8 fade-in">
+<!-- BEGIN: TopHeaderSection -->
+<header class="flex justify-between items-start w-full" data-purpose="dashboard-header">
+<!-- BEGIN: WeatherWidget -->
+<!-- Left side: Weather Forecast -->
+<div class="flex items-center gap-4" data-purpose="weather-widget">
+<div class="text-orange-500">
+<svg class="w-12 h-12" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="mb-1 text-xs font-bold tracking-[0.2em] uppercase opacity-70 text-ccisOrange">Butuan City</div>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-light">28°C</span>
+<span class="text-sm font-semibold tracking-widest uppercase opacity-60 text-ccisOrange">Partly Cloudy</span>
+</div>
+<div class="text-xs opacity-50 tracking-tight">
+          H: 32° L: 25° | Rain: 15%
+        </div>
+</div>
+</div>
+<!-- END: WeatherWidget -->
+<!-- BEGIN: TimeWidget -->
+<!-- Center-top: Digital Clock -->
+<div class="text-center md:absolute md:left-1/2 md:-translate-x-1/2" data-purpose="digital-clock">
+<h1 class="text-8xl font-light tracking-tighter glow-text leading-none" id="clock">19:03</h1>
+<div class="uppercase tracking-[0.3em] text-sm font-medium mt-2 opacity-80" id="date">
+        Thursday, March 12
+      </div>
+</div>
+<!-- END: TimeWidget -->
+<!-- BEGIN: CalendarWidget -->
+<!-- Right side: Calendar/Events -->
+<div class="text-right" data-purpose="upcoming-calendar"><div class="glass-card p-4 w-64 inline-block text-left">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-sm font-bold tracking-widest uppercase text-orange-500">March 2024</h2>
+<div class="flex gap-2">
+<button class="opacity-50 hover:opacity-100"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="opacity-50 hover:opacity-100"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold opacity-40 mb-2">
+<div>SU</div><div>MO</div><div>TU</div><div>WE</div><div>TH</div><div>FR</div><div>SA</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center">
+<div class="p-1 text-xs opacity-20">25</div>
+<div class="p-1 text-xs opacity-20">26</div>
+<div class="p-1 text-xs opacity-20">27</div>
+<div class="p-1 text-xs opacity-20">28</div>
+<div class="p-1 text-xs opacity-20">29</div>
+<div class="p-1 text-xs">1</div>
+<div class="p-1 text-xs">2</div>
+<div class="p-1 text-xs">3</div>
+<div class="p-1 text-xs">4</div>
+<div class="p-1 text-xs">5</div>
+<div class="p-1 text-xs">6</div>
+<div class="p-1 text-xs">7</div>
+<div class="p-1 text-xs">8</div>
+<div class="p-1 text-xs">9</div>
+<div class="p-1 text-xs">10</div>
+<div class="p-1 text-xs">11</div>
+<div class="p-1 text-xs bg-orange-500 rounded-full font-bold">12</div>
+<div class="p-1 text-xs">13</div>
+<div class="p-1 text-xs">14</div>
+<div class="p-1 text-xs">15</div>
+<div class="p-1 text-xs">16</div>
+<div class="p-1 text-xs">17</div>
+<div class="p-1 text-xs">18</div>
+<div class="p-1 text-xs">19</div>
+<div class="p-1 text-xs">20</div>
+<div class="p-1 text-xs">21</div>
+<div class="p-1 text-xs">22</div>
+<div class="p-1 text-xs">23</div>
+<div class="p-1 text-xs">24</div>
+<div class="p-1 text-xs">25</div>
+<div class="p-1 text-xs">26</div>
+<div class="p-1 text-xs">27</div>
+<div class="p-1 text-xs">28</div>
+<div class="p-1 text-xs">29</div>
+<div class="p-1 text-xs">30</div>
+</div>
+</div></div>
+<!-- END: CalendarWidget -->
+</header>
+<!-- END: TopHeaderSection -->
+<!-- BEGIN: MainContent -->
+<main class="flex-grow flex flex-col items-center justify-center text-center px-4" data-purpose="main-welcome-area">
+<h2 class="text-4xl md:text-5xl font-bold mb-4 mirror-text-glow leading-tight">
+      Welcome to <span class="text-ccisOrange">MirACCIS,</span><br> CCIS STUDENTS  
+    </h2>
+<p class="text-xl md:text-xl text-gray-300 font-light max-wide">
+      Be updated of the latest college announcements.
+    </p>
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: FooterLink -->
+<footer class="flex justify-center pb-12" data-purpose="navigation-footer">
+<a class="group flex flex-col items-center transition-all duration-300 transform hover:scale-105" href="main.html">
+<span class="text-ccisOrange uppercase tracking-[0.3em] text-sm font-semibold glow-orange mb-2">
+        view announcements
+      </span>
+<div class="h-0.5 w-12 bg-ccisOrange transition-all duration-300 group-hover:w-32"></div>
+<!-- Subtle down arrow icon -->
+<svg class="h-5 w-5 text-ccisOrange mt-4 animate-bounce" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+</footer>
+<!-- END: FooterLink -->
+<!-- BEGIN: ScriptLogic -->
+<script data-purpose="clock-logic">
+    /**
+     * Updates the clock and date every second to ensure the smart mirror
+     * reflects real-time information.
+     */
+    function updateClock() {
+      const clockElement = document.getElementById('clock');
+      const dateElement = document.getElementById('date');
+      const now = new Date();
+      
+      // Format Time
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      clockElement.textContent = `${hours}:${minutes}`;
+      
+      // Format Date
+      const options = { weekday: 'long', month: 'long', day: 'numeric' };
+      dateElement.textContent = now.toLocaleDateString('en-US', options);
+    }
+
+    // Initialize clock
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+<!-- END: ScriptLogic -->
+</body></html>

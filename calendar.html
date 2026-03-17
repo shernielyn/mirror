@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<link rel="icon" type="image/png" sizes="100x100" href="images/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Events</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="custom-typography">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    .glow-text {
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    }
+
+    .accent-orange {
+      color: #F97316;
+    }
+  </style>
+<style data-purpose="glassmorphism">
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .glass-input {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: white;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    .glass-input:focus {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #F97316 !important;
+      ring: 0 !important;
+      outline: none !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen p-8">
+<!-- BEGIN: DashboardHeader -->
+<header class="flex flex-col md:flex-row justify-between items-start mb-16 gap-8" data-purpose="dashboard-status-bar">
+<!-- Weather Widget -->
+<div class="flex items-center gap-4" data-purpose="weather-widget">
+<div class="text-orange-500">
+<svg class="w-12 h-12" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="mb-1 text-xs font-bold tracking-[0.2em] uppercase opacity-70 text-orange-500">Butuan City</div>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-light">28°C</span>
+<span class="text-sm font-semibold tracking-widest uppercase opacity-60 text-orange-500">Partly Cloudy</span>
+</div>
+<div class="text-xs opacity-50 tracking-tight">
+          H: 32° L: 25° | Rain: 15%
+        </div>
+</div>
+</div>
+<!-- Clock and Date -->
+<div class="text-center md:absolute md:left-1/2 md:-translate-x-1/2" data-purpose="digital-clock">
+<h1 class="text-8xl font-light tracking-tighter glow-text leading-none" id="clock">19:41</h1>
+<div class="uppercase tracking-[0.3em] text-sm font-medium mt-2 opacity-80" id="current-date">
+        Thursday, March 12
+      </div>
+</div>
+<!-- Upcoming Events -->
+<div class="text-right" data-purpose="upcoming-calendar"><div class="glass-card p-4 w-64 inline-block text-left">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-sm font-bold tracking-widest uppercase text-orange-500">March 2024</h2>
+<div class="flex gap-2">
+<button class="opacity-50 hover:opacity-100"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="opacity-50 hover:opacity-100"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold opacity-40 mb-2">
+<div>SU</div><div>MO</div><div>TU</div><div>WE</div><div>TH</div><div>FR</div><div>SA</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center">
+<div class="p-1 text-xs opacity-20">25</div>
+<div class="p-1 text-xs opacity-20">26</div>
+<div class="p-1 text-xs opacity-20">27</div>
+<div class="p-1 text-xs opacity-20">28</div>
+<div class="p-1 text-xs opacity-20">29</div>
+<div class="p-1 text-xs">1</div>
+<div class="p-1 text-xs">2</div>
+<div class="p-1 text-xs">3</div>
+<div class="p-1 text-xs">4</div>
+<div class="p-1 text-xs">5</div>
+<div class="p-1 text-xs">6</div>
+<div class="p-1 text-xs">7</div>
+<div class="p-1 text-xs">8</div>
+<div class="p-1 text-xs">9</div>
+<div class="p-1 text-xs">10</div>
+<div class="p-1 text-xs">11</div>
+<div class="p-1 text-xs bg-orange-500 rounded-full font-bold">12</div>
+<div class="p-1 text-xs">13</div>
+<div class="p-1 text-xs">14</div>
+<div class="p-1 text-xs">15</div>
+<div class="p-1 text-xs">16</div>
+<div class="p-1 text-xs">17</div>
+<div class="p-1 text-xs">18</div>
+<div class="p-1 text-xs">19</div>
+<div class="p-1 text-xs">20</div>
+<div class="p-1 text-xs">21</div>
+<div class="p-1 text-xs">22</div>
+<div class="p-1 text-xs">23</div>
+<div class="p-1 text-xs">24</div>
+<div class="p-1 text-xs">25</div>
+<div class="p-1 text-xs">26</div>
+<div class="p-1 text-xs">27</div>
+<div class="p-1 text-xs">28</div>
+<div class="p-1 text-xs">29</div>
+<div class="p-1 text-xs">30</div>
+</div>
+</div></div>
+</header>
+<!-- END: DashboardHeader -->
+<!-- BEGIN: MainContent -->
+<main class="max-w-6xl mx-auto">
+<!-- Controls Section -->
+<section class="flex flex-col md:flex-row gap-4 mb-12 items-center flex-row" data-purpose="navigation-controls">
+<button class="flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 hover:bg-orange-500/10 border border-white/10 hover:border-orange-500 transition-all duration-300 text-sm font-medium whitespace-nowrap group"><svg class="h-4 w-4 group-hover:text-white-500 transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<a class="group-hover:text-whites-500 transition-colors" href="main.html">Back</a></button>
+<div class="relative flex-grow w-full">
+<input class="w-full glass-input rounded-xl px-12 py-3 text-lg hover:border-orange-500 transition-all duration-300" data-purpose="search-bar" placeholder="Search announcements..." type="text"/>
+<svg class="h-5 w-5 absolute left-4 top-1/2 -translate-y-1/2 opacity-40" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</section>
+<!-- BEGIN: Main Academic Calendar Section -->
+<main class="flex-1 p-8 overflow-hidden flex flex-col">
+<div class="flex justify-between items-end mb-6">
+<h2 class="text-4xl font-light">Academic <span class="text-orange-500 font-bold">Calendar</span></h2>
+<div class="flex space-x-4">
+<!-- Month Selector -->
+<div class="bg-mirror-glass border border-mirror-border rounded-lg px-4 py-2 flex items-center space-x-2">
+<span class="text-orange-500 text-xs font-bold uppercase">Month</span>
+<select class="bg-transparent border-none text-white text-sm focus:ring-0 appearance-none pr-6 cursor-pointer">
+<option>March</option>
+<option>April</option>
+<option>May</option>
+<option>June</option>
+</select>
+</div>
+<!-- Year Selector -->
+<div class="bg-glass border border-border rounded-lg px-4 py-2 flex items-center space-x-2">
+<span class="text-orange-500 text-xs font-bold uppercase">Year</span>
+<select class="bg-transparent border-none text-white text-sm focus:ring-0 appearance-none pr-6 cursor-pointer">
+<option>2024</option>
+<option>2025</option>
+<option>2026</option>
+<option>2027</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Large Calendar Grid -->
+<div class="flex-1 bg-mirror-glass border border-mirror-border rounded-3xl backdrop-blur-lg overflow-hidden flex flex-col">
+<!-- Days Header -->
+<div class="grid grid-cols-7 bg-white/5 border-b border-white/10">
+<div class="py-4 text-center text-mirror-orange text-sm font-black tracking-widest">SUN</div>
+<div class="py-4 text-center text-mirror-orange text-sm font-black tracking-widest">MON</div>
+<div class="py-4 text-center text-mirror-orange text-sm font-black tracking-widest">TUE</div>
+<div class="py-4 text-center text-mirror-orange text-sm font-black tracking-widest">WED</div>
+<div class="py-4 text-center text-mirror-orange text-sm font-black tracking-widest">THU</div>
+<div class="py-4 text-center text-mirror-orange text-sm font-black tracking-widest">FRI</div>
+<div class="py-4 text-center text-mirror-orange text-sm font-black tracking-widest">SAT</div>
+</div>
+<!-- Dates Grid -->
+<div class="flex-1 grid grid-cols-7 no-scrollbar overflow-y-auto">
+<!-- Week 1 (Previous month overflow) -->
+<div class="border-b border-r border-white/5 p-4 opacity-30 text-2xl font-light">24</div>
+<div class="border-b border-r border-white/5 p-4 opacity-30 text-2xl font-light">25</div>
+<div class="border-b border-r border-white/5 p-4 opacity-30 text-2xl font-light">26</div>
+<div class="border-b border-r border-white/5 p-4 opacity-30 text-2xl font-light">27</div>
+<div class="border-b border-r border-white/5 p-4 opacity-30 text-2xl font-light">28</div>
+<div class="border-b border-r border-white/5 p-4 opacity-30 text-2xl font-light">29</div>
+<div class="border-b border-white/5 p-4 opacity-30 text-2xl font-light">30</div>
+<!-- Week 2 -->
+<div class="border-b border-r border-white/5 p-4 text-2xl font-light">1</div>
+<div class="border-b border-r border-white/5 p-4 text-2xl font-light">2</div>
+<!-- Active Event Day -->
+<div class="border-b border-r border-mirror-orange/50 p-4 bg-mirror-orange/5 relative">
+<span class="text-2xl font-black text-mirror-orange">3</span>
+<div class="mt-2 p-2 bg-mirror-orange text-[10px] font-bold text-black rounded uppercase">Midterm Exam Week</div>
+</div>
+<div class="border-b border-r border-mirror-orange/50 p-4 bg-mirror-orange/5">
+<span class="text-2xl font-black text-mirror-orange">4</span>
+<div class="mt-2 p-2 bg-mirror-orange text-[10px] font-bold text-black rounded uppercase">Midterm Exam Week</div>
+</div>
+<div class="border-b border-r border-mirror-orange/50 p-4 bg-mirror-orange/5">
+<span class="text-2xl font-black text-mirror-orange border-b-2 border-mirror-orange">5</span>
+<div class="mt-2 space-y-1">
+<div class="p-1.5 bg-mirror-orange text-[9px] font-bold text-black rounded uppercase">Midterm Exam Week</div>
+<div class="p-1.5 bg-blue-500/80 text-[9px] font-bold text-white rounded uppercase">Research Colloquium</div>
+</div>
+</div>
+<div class="border-b border-r border-white/5 p-4 text-2xl font-light">6</div>
+<div class="border-b border-white/5 p-4 text-2xl font-light">7</div>
+<!-- Week 3 -->
+<div class="border-b border-r border-white/5 p-4 text-2xl font-light">8</div>
+<div class="border-b border-r border-white/5 p-4 text-2xl font-light">9</div>
+<div class="border-b border-r border-mirror-orange/50 p-4 bg-mirror-orange/5">
+<span class="text-2xl font-black text-mirror-orange">10</span>
+<div class="mt-2 p-2 bg-mirror-orange text-[10px] font-bold text-black rounded uppercase">Tech Summit 2024</div>
+</div>
+<div class="border-b border-r border-white/5 p-4 text-2xl font-light">11</div>
+<div class="border-b border-r border-white/5 p-4 text-2xl font-light">12</div>
+<div class="border-b border-r border-white/5 p-4 text-2xl font-light">13</div>
+<div class="border-b border-white/5 p-4 text-2xl font-light">14</div>
+<!-- Week 4 -->
+<div class="border-r border-white/5 p-4 text-2xl font-light">15</div>
+<div class="border-r border-white/5 p-4 text-2xl font-light">16</div>
+<div class="border-r border-white/5 p-4 text-2xl font-light">17</div>
+<div class="border-r border-white/5 p-4 text-2xl font-light">18</div>
+<div class="border-r border-white/5 p-4 text-2xl font-light">19</div>
+<div class="border-r border-white/5 p-4 text-2xl font-light">20</div>
+<div class="p-4 text-2xl font-light">21</div>
+</div>
+</div>
+</main>
+<!-- END: Main Academic Calendar Section -->
+<!-- BEGIN: Scripts for interactivity -->
+<script data-purpose="clock-update">
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${hours}:${minutes}`;
+      
+      const options = { weekday: 'long', month: 'long', day: 'numeric' };
+      document.getElementById('date').textContent = now.toLocaleDateString('en-US', options).toUpperCase();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+<!-- END: Scripts for interactivity -->
+</body></html>
